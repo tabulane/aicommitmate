@@ -1,0 +1,78 @@
+{
+  "name": "aicommitmate",
+  "displayName": "AiCommitMate - BYOK Commit Message Generator",
+  "description": "Generate Conventional Commits messages from your staged diff locally. Free template mode, Pro AI mode with your own API key.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/aicommitmate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/aicommitmate/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["ai", "commit", "conventional commits", "git", "message generator", "byok"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "aicommitmate.generateTemplate", "title": "AiCommitMate: Generate Commit Message (Template)" },
+      { "command": "aicommitmate.generateAi", "title": "AiCommitMate: Generate with AI (Pro, BYOK)" },
+      { "command": "aicommitmate.setApiKey", "title": "AiCommitMate: Set API Key" },
+      { "command": "aicommitmate.copyLast", "title": "AiCommitMate: Copy Last Generated Message" },
+      { "command": "aicommitmate.openPurchasePage", "title": "AiCommitMate: Buy Pro License" },
+      { "command": "aicommitmate.activateLicense", "title": "AiCommitMate: Activate License Key" },
+      { "command": "aicommitmate.deactivateLicense", "title": "AiCommitMate: Deactivate License Key" },
+      { "command": "aicommitmate.showLicenseStatus", "title": "AiCommitMate: Show License Status" }
+    ],
+    "configuration": {
+      "title": "AiCommitMate",
+      "properties": {
+        "aicommitmate.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "aicommitmate.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "aicommitmate.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "OpenAI-compatible API base URL (no trailing slash needed)."
+        },
+        "aicommitmate.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Model name sent to the chat completions endpoint."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
