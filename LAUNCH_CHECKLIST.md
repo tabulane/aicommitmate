@@ -10,6 +10,5 @@
 - [x] GitHub Actions CI 成功
 - [x] GitHub Release v1.0.0 公開（VSIX添付）
 - [x] Marketplace Trusted Publishing ポリシーを追加（tabulane / aicommitmate / publish.yml）
-- [ ] publish ワークフローを実行し公開
-      （2026-12-27時点で「12時間あたりの拡張機能作成上限」に達し保留中。
-        時間をおいて `gh workflow run publish.yml --repo tabulane/aicommitmate` で再実行）
+- [x] publish ワークフローを実行し公開
+      （初回は作成上限で失敗、`Published tabulane.aicommitmate v1.0.0` を2026-12-28に確認）
